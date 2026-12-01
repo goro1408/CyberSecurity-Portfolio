@@ -29,6 +29,12 @@ it, and explain how it works and when to use it.
 | [Password Strength Checker](projects/password-checker) | Rates a password and gives feedback. | regex |
 | [ZIP Password Recovery](projects/zip-cracker) | Recovers a lost ZIP password by brute force or wordlist. | zipfile, itertools |
 
+## Writeups
+
+Short reports from labs and CTFs I have solved: recon, the weakness, how I used
+it, and how to fix it. See [writeups](writeups). A reusable
+[template](writeups/TEMPLATE.md) is included.
+
 ## Quick start
 
 Each project is self contained. Go into its folder and read the README.
