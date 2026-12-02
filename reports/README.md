@@ -12,6 +12,7 @@ CISA, and vendor advisories, not from memory.
 | Report | Type | Topic |
 |---|---|---|
 | [Log4Shell Threat Report](log4shell-threat-report.md) | Threat intelligence | CVE-2021-44228, the Apache Log4j RCE. |
+| [Phishing Email Analysis](phishing-email-analysis.md) | Investigation | A credential-harvesting phishing email, headers to IOCs. |
 
 ## Related
 
@@ -20,7 +21,6 @@ CISA, and vendor advisories, not from memory.
 
 ## Planned
 
-- Phishing email analysis of a public sample.
 - Network traffic (PCAP) investigation.
 - Brief on a current high-profile CVE.
 
