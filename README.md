@@ -14,20 +14,50 @@ it, and explain how it works and when to use it.
 
 ## Skills shown here
 
-- Network reconnaissance: ARP host discovery and TCP port scanning.
-- Python for security: sockets, scapy, threading, regex, argparse.
+This portfolio covers several security domains, not just one.
+
+- Reconnaissance: host discovery, port scanning, subdomain enumeration.
+- Offensive basics: service fingerprinting, password and hash cracking.
+- Defensive basics: log analysis and brute-force detection.
+- Crypto basics: hashing, hash identification, secure random generation.
+- Python for security: sockets, scapy, threading, hashlib, secrets, regex.
 - Secure coding habits: input handling, timeouts, clear error paths.
+- Testing: a unit test suite covers the core logic (`tests/`).
 - Documentation: each tool has its own README, usage, and sample output.
 - Safe lab practice: every tool carries an authorized use notice.
 
 ## Projects
 
+### Reconnaissance
+
 | Project | What it does | Key tech |
 |---|---|---|
-| [Network Scanner](projects/network-scanner) | Finds live hosts on a local network with ARP. | scapy, argparse |
-| [Port Scanner](projects/port-scanner) | Checks which TCP ports are open on a host. | sockets, threading |
-| [Password Strength Checker](projects/password-checker) | Rates a password and gives feedback. | regex |
-| [ZIP Password Recovery](projects/zip-cracker) | Recovers a lost ZIP password by brute force or wordlist. | zipfile, itertools |
+| [Network Scanner](projects/network-scanner) | Finds live hosts with ARP or a no-root ping sweep. | scapy, sockets, threading |
+| [Port Scanner](projects/port-scanner) | Finds open TCP ports and grabs service banners. | sockets, threading |
+| [Subdomain Enumerator](projects/dns-enum) | Finds live subdomains from a wordlist. | sockets, threading |
+
+### Offense and crypto
+
+| Project | What it does | Key tech |
+|---|---|---|
+| [Hash Identifier and Cracker](projects/hash-identifier) | Identifies a hash type and cracks unsalted hashes. | hashlib |
+| [ZIP Password Recovery](projects/zip-cracker) | Recovers a lost ZIP password by wordlist or brute force. | zipfile, threading |
+
+### Defense and utility
+
+| Project | What it does | Key tech |
+|---|---|---|
+| [SSH Log Analyzer](projects/log-analyzer) | Reads an auth log and flags brute-force attacks. | regex, collections |
+| [Password Strength Checker](projects/password-checker) | Rates a password, entropy, and crack time. | regex, math |
+| [Password Generator](projects/password-generator) | Creates strong passwords and passphrases. | secrets |
+
+## Tests
+
+The core logic is covered by unit tests.
+
+```sh
+python3 tests/test_tools.py
+```
 
 ## Writeups
 
