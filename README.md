@@ -72,6 +72,9 @@ reports. See [reports](reports).
   intelligence brief on CVE-2021-44228, sourced from NVD and CISA.
 - [Phishing Email Analysis](reports/phishing-email-analysis.md): an
   investigation of a credential-harvesting email, from headers to IOCs.
+- [CVE Brief: Citrix Bleed](reports/cve-brief-citrix-bleed.md): a brief on
+  CVE-2023-4966, session-token theft that bypasses MFA, sourced from NVD and
+  CISA.
 - [SSH Incident Report](projects/log-analyzer/INCIDENT-REPORT.md): a findings
   report built from my own log analyzer. Timeline, IOCs, MITRE ATT&CK mapping,
   and recommended actions.
