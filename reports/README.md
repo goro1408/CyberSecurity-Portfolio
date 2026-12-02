@@ -13,6 +13,7 @@ CISA, and vendor advisories, not from memory.
 |---|---|---|
 | [Log4Shell Threat Report](log4shell-threat-report.md) | Threat intelligence | CVE-2021-44228, the Apache Log4j RCE. |
 | [Phishing Email Analysis](phishing-email-analysis.md) | Investigation | A credential-harvesting phishing email, headers to IOCs. |
+| [CVE Brief: Citrix Bleed](cve-brief-citrix-bleed.md) | Vulnerability brief | CVE-2023-4966, session-token theft that bypasses MFA. |
 
 ## Related
 
@@ -22,7 +23,6 @@ CISA, and vendor advisories, not from memory.
 ## Planned
 
 - Network traffic (PCAP) investigation.
-- Brief on a current high-profile CVE.
 
 ## How I write these
 
