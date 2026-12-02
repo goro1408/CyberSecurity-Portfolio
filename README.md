@@ -53,11 +53,28 @@ This portfolio covers several security domains, not just one.
 
 ## Tests
 
-The core logic is covered by unit tests.
+The core logic is covered by unit tests, and CI runs them on every push.
 
 ```sh
 python3 tests/test_tools.py
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the quality standards this repo
+follows, and [ROADMAP.md](ROADMAP.md) for the open improvements.
+
+## Research and reports
+
+Analyst-style research and reporting. These show the fundamentals of the SOC
+role: reading primary sources, investigating, and writing clear, sourced
+reports. See [reports](reports).
+
+- [Log4Shell Threat Report](reports/log4shell-threat-report.md): a threat
+  intelligence brief on CVE-2021-44228, sourced from NVD and CISA.
+- [Phishing Email Analysis](reports/phishing-email-analysis.md): an
+  investigation of a credential-harvesting email, from headers to IOCs.
+- [SSH Incident Report](projects/log-analyzer/INCIDENT-REPORT.md): a findings
+  report built from my own log analyzer. Timeline, IOCs, MITRE ATT&CK mapping,
+  and recommended actions.
 
 ## Writeups
 

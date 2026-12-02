@@ -15,3 +15,6 @@ results*.txt
 .vscode/
 .idea/
 .DS_Store
+
+# Claude Code local settings (not committed)
+.claude/settings.local.json

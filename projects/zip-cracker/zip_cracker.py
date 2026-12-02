@@ -26,6 +26,7 @@ import sys
 import threading
 import time
 import zipfile
+import zlib
 
 
 def open_archive(zip_path):
@@ -43,16 +44,16 @@ def open_archive(zip_path):
 def try_password(archive, member, password):
     """Return True if password opens the archive.
 
-    A wrong password raises RuntimeError. Some archives raise other errors on a
-    bad password too, so we treat the common failure cases as 'wrong' and let
-    anything unexpected surface.
+    A wrong password shows up as one of a few specific errors:
+      - RuntimeError: the usual "Bad password" from ZipCrypto.
+      - zlib.error: the decrypt produced garbage that failed to decompress.
+      - zipfile.BadZipFile: a bad CRC or header after a wrong decrypt.
+    We catch only those. Any other error is a real bug and should surface.
     """
     try:
         archive.read(member, pwd=password.encode())
         return True
-    except (RuntimeError, zipfile.BadZipFile):
-        return False
-    except Exception:
+    except (RuntimeError, zlib.error, zipfile.BadZipFile):
         return False
 
 

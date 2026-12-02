@@ -32,6 +32,9 @@ ALGORITHMS = {
 }
 
 # Length of the hex digest -> likely hash types.
+# Note: identification is by length only, so a 32-char hash could be MD5, NTLM,
+# or MD4. Cracking supports the MD5 and SHA families only (see ALGORITHMS).
+# NTLM and MD4 are reported for awareness but are not cracked by this tool.
 LENGTH_HINTS = {
     32: ["MD5", "NTLM", "MD4"],
     40: ["SHA-1"],
