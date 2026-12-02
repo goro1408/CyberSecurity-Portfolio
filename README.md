@@ -1,36 +1,102 @@
 # Cybersecurity Portfolio
 
-Welcome to my cybersecurity portfolio. Here, you will find various projects showcasing my skills and knowledge in cybersecurity.
+Author: Orlando Del Valle Sanchez
+Focus: offensive security and red team work
+Location: Puerto Rico
+
+This portfolio holds small security tools I built to learn by doing. Each tool
+is written in Python. Each one shows a core concept I use in labs, CTFs, and
+authorized testing: host discovery, port scanning, password analysis, and
+password recovery.
+
+The goal is simple. Show that I can read a problem, write clean code to solve
+it, and explain how it works and when to use it.
+
+## Skills shown here
+
+This portfolio covers several security domains, not just one.
+
+- Reconnaissance: host discovery, port scanning, subdomain enumeration.
+- Offensive basics: service fingerprinting, password and hash cracking.
+- Defensive basics: log analysis and brute-force detection.
+- Crypto basics: hashing, hash identification, secure random generation.
+- Python for security: sockets, scapy, threading, hashlib, secrets, regex.
+- Secure coding habits: input handling, timeouts, clear error paths.
+- Testing: a unit test suite covers the core logic (`tests/`).
+- Documentation: each tool has its own README, usage, and sample output.
+- Safe lab practice: every tool carries an authorized use notice.
 
 ## Projects
 
-### [Network Scanner](projects/network-scanner)
+### Reconnaissance
 
-A simple Python tool to scan local networks and identify devices.
+| Project | What it does | Key tech |
+|---|---|---|
+| [Network Scanner](projects/network-scanner) | Finds live hosts with ARP or a no-root ping sweep. | scapy, sockets, threading |
+| [Port Scanner](projects/port-scanner) | Finds open TCP ports and grabs service banners. | sockets, threading |
+| [Subdomain Enumerator](projects/dns-enum) | Finds live subdomains from a wordlist. | sockets, threading |
 
-### [ZIP Password Cracker](projects/zip-cracker)
+### Offense and crypto
 
-A tool to attempt to crack password-protected ZIP files using a brute-force attack.
+| Project | What it does | Key tech |
+|---|---|---|
+| [Hash Identifier and Cracker](projects/hash-identifier) | Identifies a hash type and cracks unsalted hashes. | hashlib |
+| [ZIP Password Recovery](projects/zip-cracker) | Recovers a lost ZIP password by wordlist or brute force. | zipfile, threading |
 
-### [Port Scanner](projects/port-scanner)
+### Defense and utility
 
-A simple tool to scan open ports on a given IP address or range.
+| Project | What it does | Key tech |
+|---|---|---|
+| [SSH Log Analyzer](projects/log-analyzer) | Reads an auth log and flags brute-force attacks. | regex, collections |
+| [Password Strength Checker](projects/password-checker) | Rates a password, entropy, and crack time. | regex, math |
+| [Password Generator](projects/password-generator) | Creates strong passwords and passphrases. | secrets |
 
-### [Password Strength Checker](projects/password-checker)
+## Tests
 
-A Python tool to analyze the strength of passwords and provide feedback on how to improve them.
+The core logic is covered by unit tests.
 
-## About Me
+```sh
+python3 tests/test_tools.py
+```
 
-Hi my name is Orlando im from Puerto Rico and im doing what im passionate about and pursuing my carrer in it.
+## Writeups
+
+Short reports from labs and CTFs I have solved: recon, the weakness, how I used
+it, and how to fix it. See [writeups](writeups). A reusable
+[template](writeups/TEMPLATE.md) is included.
+
+## Quick start
+
+Each project is self contained. Go into its folder and read the README.
+
+```sh
+git clone https://github.com/goro1408/CyberSecurity-Portfolio.git
+cd CyberSecurity-Portfolio/projects/port-scanner
+pip install -r requirements.txt
+python3 port_scanner.py --help
+```
+
+Python 3.8 or newer is recommended.
+
+## Authorized use only
+
+These tools are for learning, CTFs, and systems you own or have written
+permission to test. Scanning or attacking hosts, networks, or files without
+consent is illegal in most places. Use them only in an authorized lab or
+engagement.
+
+## About me
+
+I am Orlando. I work in IT and cybersecurity and I am building toward offensive
+security and red team work. I learn best by building tools, breaking lab
+targets, and writing down what I find. I speak English and Spanish.
 
 ## Contact
 
 - [LinkedIn](https://www.linkedin.com/in/orlando-del-valle-sanchez-499434314/)
-- [Twitter](https://x.com/G0R026)
+- [Twitter / X](https://x.com/G0R026)
 - [Email](mailto:goro.1408@gmail.com)
 
 ## License
 
-This project is licensed under the MIT License.
-
+Licensed under the MIT License. See [LICENSE](LICENSE).
