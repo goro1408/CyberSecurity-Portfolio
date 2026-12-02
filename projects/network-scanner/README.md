@@ -1,61 +1,72 @@
 # Network Scanner
 
-A Python tool that finds live hosts on a local network using ARP requests.
+A Python tool that finds live hosts on a local network, with two discovery
+modes and export to JSON or CSV.
 
 ## What it does
 
-The scanner sends an ARP request to every address in a range. Hosts that are up
-reply with their MAC address. The tool collects the replies and prints each
-live host with its IP and MAC. It can also save the result to JSON.
+The scanner finds which hosts are up on a network range. It has two modes:
 
-ARP runs at layer 2. That means this scanner only sees hosts on the same local
-segment as you. On a lab network you own, this is a fast and accurate way to map
-what is online.
+- ARP mode (default): sends ARP requests with scapy. Fast and accurate, but it
+  needs root and only sees the local segment. This is how real tools map a LAN.
+- Ping mode: sends ICMP echo requests with the system `ping`. Works without root
+  and without scapy, and can cross routers. Use it when ARP is not an option.
+
+For each live host it can resolve a hostname by reverse DNS, then export the full
+result to JSON or CSV.
 
 ## What it shows
 
-- Layer 2 host discovery with ARP.
-- Use of scapy to craft and send raw packets.
-- Clean CLI design with argparse and optional JSON export.
+- Two host-discovery methods and when each one fits.
+- Layer 2 (ARP) vs layer 3 (ICMP) discovery.
+- Concurrency for the ping sweep, and reverse-DNS lookups.
+- Clean data handling with JSON and CSV export.
 
 ## Features
 
-- Scan a full CIDR range, for example `192.168.1.0/24`.
-- Adjustable reply timeout.
-- Table output in the terminal.
-- Optional JSON export for later use.
+- ARP mode and a no-root ping mode.
+- Reverse-DNS hostname lookup with `--resolve`.
+- Sorted table output by IP.
+- JSON and CSV export.
 
 ## Install
 
 ```sh
-pip install -r requirements.txt
+pip install -r requirements.txt   # only needed for ARP mode
 ```
+
+Ping mode needs no dependencies at all.
 
 ## Usage
 
-ARP scanning needs raw socket access, so run it with sudo.
-
 ```sh
 sudo python3 scanner.py 192.168.1.0/24
-sudo python3 scanner.py 192.168.1.0/24 --timeout 2 --output results.json
+python3 scanner.py 192.168.1.0/24 --mode ping
+python3 scanner.py 192.168.1.0/24 --mode ping --resolve --csv hosts.csv
 ```
 
 ## Sample output
 
 ```
-IP Address        MAC Address
-----------------------------------------
-192.168.1.1       a4:2b:8c:11:22:33
-192.168.1.10      de:ad:be:ef:00:11
-192.168.1.24      00:1a:2b:3c:4d:5e
+Scanning 192.168.1.0/24 in ping mode...
+
+IP Address        MAC Address         Hostname
+------------------------------------------------------------
+192.168.1.1                           router.local
+192.168.1.10                          desktop.local
+192.168.1.24                          phone.local
 
 3 host(s) up.
 ```
 
-## Notes and limits
+## ARP vs ping
 
-- Works only on the local segment. It will not cross routers.
-- Needs root or admin rights for raw packets.
+- ARP works at layer 2. It is fast, hard to block, and shows MAC addresses, but
+  it cannot cross a router and needs root.
+- ICMP ping works at layer 3. It needs no special rights and can reach other
+  subnets, but some hosts and firewalls drop ping, so it can miss hosts.
+
+A real engagement often uses both and compares the results.
 
 ## Authorized use only
 
