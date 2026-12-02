@@ -66,8 +66,6 @@ I am targeting a Tier 1 (L1) SOC analyst role. These show that focus:
 - [SSH Incident Report](projects/log-analyzer/INCIDENT-REPORT.md): a full
   analyst findings report from my log analyzer. Timeline, IOCs, MITRE ATT&CK
   mapping, and recommended actions.
-- [SOC L1 Interview Prep](docs/SOC-L1-INTERVIEW-PREP.md): core analyst questions
-  mapped to the projects in this repo.
 
 ## Writeups
 
