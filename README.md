@@ -59,6 +59,16 @@ The core logic is covered by unit tests.
 python3 tests/test_tools.py
 ```
 
+## Analyst documentation
+
+I am targeting a Tier 1 (L1) SOC analyst role. These show that focus:
+
+- [SSH Incident Report](projects/log-analyzer/INCIDENT-REPORT.md): a full
+  analyst findings report from my log analyzer. Timeline, IOCs, MITRE ATT&CK
+  mapping, and recommended actions.
+- [SOC L1 Interview Prep](docs/SOC-L1-INTERVIEW-PREP.md): core analyst questions
+  mapped to the projects in this repo.
+
 ## Writeups
 
 Short reports from labs and CTFs I have solved: recon, the weakness, how I used
