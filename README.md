@@ -59,13 +59,17 @@ The core logic is covered by unit tests.
 python3 tests/test_tools.py
 ```
 
-## Analyst documentation
+## Research and reports
 
-I am targeting a Tier 1 (L1) SOC analyst role. These show that focus:
+Analyst-style research and reporting. These show the fundamentals of the SOC
+role: reading primary sources, investigating, and writing clear, sourced
+reports. See [reports](reports).
 
-- [SSH Incident Report](projects/log-analyzer/INCIDENT-REPORT.md): a full
-  analyst findings report from my log analyzer. Timeline, IOCs, MITRE ATT&CK
-  mapping, and recommended actions.
+- [Log4Shell Threat Report](reports/log4shell-threat-report.md): a threat
+  intelligence brief on CVE-2021-44228, sourced from NVD and CISA.
+- [SSH Incident Report](projects/log-analyzer/INCIDENT-REPORT.md): a findings
+  report built from my own log analyzer. Timeline, IOCs, MITRE ATT&CK mapping,
+  and recommended actions.
 
 ## Writeups
 
