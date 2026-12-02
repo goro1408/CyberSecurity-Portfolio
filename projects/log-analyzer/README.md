@@ -70,3 +70,9 @@ On most Linux systems the SSH log is at `/var/log/auth.log` (Debian, Ubuntu) or
 Brute-force attacks against SSH are constant on any public server. Reading the
 log by eye does not scale. A tool that ranks attackers and flags a successful
 breach is a core defensive skill.
+
+## Analyst findings
+
+See [INCIDENT-REPORT.md](INCIDENT-REPORT.md) for a full Tier 1 SOC analyst
+report based on this tool's output: timeline, IOCs, MITRE ATT&CK mapping, and
+recommended actions. It shows how I triage an alert, not just run a script.
