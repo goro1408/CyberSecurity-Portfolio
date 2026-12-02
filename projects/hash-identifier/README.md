@@ -61,6 +61,13 @@ so an attacker can test billions per second. This tool shows that in practice: a
 common password falls in a handful of tries. Real systems defend against this
 with slow, salted hashes like bcrypt, scrypt, or Argon2.
 
+## Limits
+
+Identification is by length, so a 32-character hash is reported as MD5, NTLM, or
+MD4. Cracking supports the MD5 and SHA families only (MD5, SHA-1, SHA-256,
+SHA-512). NTLM and MD4 are flagged for awareness but are not cracked by this
+tool. For those, use a dedicated tool like hashcat.
+
 ## Authorized use only
 
 Crack only hashes you own or are allowed to test, such as your own data or a CTF

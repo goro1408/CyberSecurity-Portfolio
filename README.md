@@ -53,11 +53,14 @@ This portfolio covers several security domains, not just one.
 
 ## Tests
 
-The core logic is covered by unit tests.
+The core logic is covered by unit tests, and CI runs them on every push.
 
 ```sh
 python3 tests/test_tools.py
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the quality standards this repo
+follows, and [ROADMAP.md](ROADMAP.md) for the open improvements.
 
 ## Research and reports
 
