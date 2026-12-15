@@ -59,7 +59,7 @@ Brute-force suspects (>= 5 failed attempts):
 | Type | Value | Note |
 |---|---|---|
 | IP | 203.0.113.9 | Primary attacker. 7 failed logins, targeted `root`. |
-| IP | 198.51.100.7 | Secondary. 3 failed logins against invalid users. |
+| IP | 198.51.100.7 | Secondary. 3 failed logins: `test` and `oracle` (invalid users) and `ubuntu`. |
 | Username | root, admin | Common high-value targets of the attempt. |
 
 Note: these IPs are RFC 5737 documentation ranges, used here because this is a
@@ -79,8 +79,10 @@ The pattern is a classic automated brute-force attempt:
 
 - High speed. Five attempts in eight seconds is not a human typing.
 - Focus on `root` and `admin`, the highest-value accounts.
-- A second IP probing invalid service accounts (`oracle`, `ubuntu`), which
-  suggests a script working through a username list.
+- A second IP trying common account names (`test`, `oracle`, `ubuntu`), which
+  suggests a script working through a username list. The log marks `test` and
+  `oracle` as invalid users but not `ubuntu`, so that account may exist on the
+  server and should be checked.
 
 The key question for triage is: did it work? The answer is no. Every accepted
 login in the log came from an internal IP (192.168.1.50, 10.0.0.5) and matched
