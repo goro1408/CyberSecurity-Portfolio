@@ -3,9 +3,10 @@
 A Tier 1 analyst investigation of a phishing email. It shows how I read the
 headers, judge the sender, pull out indicators, and decide what to do.
 
-The sample below is synthetic. I built it for this writeup, so it imitates no
-real person or company. Every address, link, and IP is defanged: `hxxp` for
-`http`, `[.]` for `.`, and `[@]` for `@`. Never click a defanged link.
+The sample below is synthetic. I built it for this writeup. It imitates a
+Microsoft 365 notice, and it is not a real email. Every address, link, and IP
+is defanged: `hxxp` for `http`, `[.]` for `.`, and `[@]` for `@`. Never click a
+defanged link.
 
 - Report ID: PH-2026-0001
 - Analyst: Orlando Del Valle Sanchez
@@ -16,8 +17,8 @@ real person or company. Every address, link, and IP is defanged: `hxxp` for
 
 A user received an email that claims their Microsoft 365 password expires today
 and tells them to click a link to keep their account. The email is a credential
-phishing attempt. It fakes a Microsoft sender, uses a lookalike domain, fails all
-three email authentication checks, and sends the user to a fake login page on a
+phishing attempt. It fakes a Microsoft sender, uses a lookalike domain, fails SPF
+and DMARC, has no DKIM signature, and sends the user to a fake login page on a
 foreign domain. The goal is to steal the user's password.
 
 - Verdict: Malicious. Credential phishing.
@@ -32,7 +33,7 @@ From: "Microsoft 365 Support" <support[@]micr0soft-m365[.]com>
 Reply-To: helpdesk[@]account-verify[.]ru
 Return-Path: <bounce[@]mailer-3x[.]top>
 To: orlando[@]example-corp[.]com
-Date: Tue, 2 Dec 2026 03:11:04 +0000
+Date: Wed, 2 Dec 2026 03:11:04 +0000
 Subject: [Action Required] Your password expires today
 
 Received: from mailer-3x[.]top (unknown [45.133.1.XX])
@@ -127,10 +128,10 @@ Follow-up:
 ## 8. How I reached the verdict
 
 I did not rely on how the email looked. I checked the headers. The From domain
-is a lookalike, the Reply-To and Return-Path point elsewhere, and SPF, DKIM, and
-DMARC all fail. The body uses urgency and a threat to push a single click to a
-foreign domain pretending to be a Microsoft login. Every signal points one way.
-That is why the verdict is malicious with high confidence.
+is a lookalike, the Reply-To and Return-Path point elsewhere, SPF and DMARC
+fail, and there is no DKIM signature. The body uses urgency and a threat to push
+a single click to a foreign domain pretending to be a Microsoft login. Every
+signal points one way. That is why the verdict is malicious with high confidence.
 
 ## 9. Lessons
 
