@@ -8,28 +8,28 @@ to make it stronger.
 The checker looks at four things:
 
 1. Policy: length of at least 12 and four character classes.
-2. Entropy: how many bits of randomness the password holds, based on its
-   character set and length.
-3. Crack time: a rough estimate of how long an offline attacker would need.
-4. Weaknesses: common passwords, repeated characters, and simple sequences like
-   `abc` or `123`.
+2. Guessable parts: common words, letter swaps like `@` for `a`, years,
+   keyboard runs like `qwerty`, sequences like `123`, and repeats.
+3. Strength in bits, with guessable parts counted as cheap.
+4. Crack time: a rough estimate for an offline attack.
 
-It then rates the password Weak, Moderate, or Strong and lists exactly what to
-fix. Everything runs on your machine. Nothing is stored or sent.
+It then rates the password Weak, Moderate, or Strong and says what to fix.
+A password under 12 characters is never rated Strong. Everything runs on your
+machine. Nothing is stored or sent.
 
 ## What it shows
 
-- Entropy math, not just a checklist.
-- A realistic crack-time estimate from a guess rate.
-- Pattern detection for common real-world weak passwords.
-- A clean CLI with single, prompt, and batch modes.
+- Why `Password2024!` is weak even though it passes every policy check.
+- How attackers guess: common words, years, and patterns first.
+- Entropy math applied only to the parts that look random.
+- A CLI with single, prompt, and batch modes.
 
 ## Features
 
-- Entropy in bits and an offline crack-time estimate.
-- Detects common passwords, repeats, and sequences.
+- Strength in bits and an offline crack-time estimate.
+- Finds words, letter swaps, years, keyboard runs, sequences, and repeats.
 - Batch mode: check a whole file at once, with masked output.
-- Clear, per-item advice on what to add.
+- Clear advice on what to change.
 
 ## Install
 
@@ -39,37 +39,51 @@ No external dependencies. Python 3.8 or newer.
 
 ```sh
 python3 password_checker.py
-python3 password_checker.py --password "CorrectHorse9!"
+python3 password_checker.py --password "Password2024!"
 python3 password_checker.py --file passwords.txt
 ```
 
 ## Sample output
 
 ```
-Password length: 8
-Strength: Weak (policy 3/5, 47.6 bits of entropy)
+$ python3 password_checker.py --password "Password2024!"
+
+Password length: 13
+Strength: Weak (policy 5/5, about 23.6 bits)
 Estimated offline crack time: instantly
 Warnings:
-  - It contains a simple sequence like 'abc' or '123'.
+  - It contains a common word, or one with simple letter swaps.
+  - It contains a year.
 How to improve:
-  - Add at least 12 characters.
-  - Add a symbol.
+  - Replace the guessable parts with random words or characters.
 ```
 
 ## How entropy and crack time are estimated
 
-Entropy is `length * log2(pool size)`, where the pool is the set of character
-types used (26 for lowercase, 26 for uppercase, 10 for digits, 33 for symbols).
-The crack-time estimate assumes a fast offline attack at about 100 billion
-guesses per second against a weak, fast hash. That number is deliberately
-pessimistic, so the estimate leans toward caution.
+A character that looks random is worth `log2(pool size)` bits. The pool is the
+set of character types used: 26 for lowercase, 26 for uppercase, 10 for digits,
+and 33 for symbols.
 
-These are rough figures, not a promise. They are meant to teach why length and
-variety matter so much.
+A guessable part is worth much less, because an attacker tries it early:
+
+| Part | Bits | Reason |
+|---|---|---|
+| Common word | 10 | About 1,000 likely words |
+| Year | 7 | About 100 likely years |
+| Keyboard run, sequence, or repeat | 5 | About 32 likely patterns |
+
+`Password2024!` is one word (10), one year (7), and one symbol (6.6), so it
+scores 23.6 bits. If you treat all 13 characters as random, it scores 85.4,
+which is far too high.
+
+The crack time assumes 100 billion guesses per second against a fast hash. The
+numbers are rough. They are there to teach, not to promise.
 
 ## Notes
 
-- This checks structure, not whether a password has leaked. The best practice is
-  a long, unique passphrase from a password manager.
-- The built-in common-password list is a small teaching sample. For serious
-  checks, compare against a full list like rockyou.txt.
+- The word list is short and built in. A word that is not on it scores as random,
+  so `Tr0ub4dor&3` still rates higher than it should.
+- For the same reason, it rates random-word passphrases too high. The password
+  generator prints the correct number for those.
+- It does not check whether a password has leaked.
+- The best practice is a long, unique password from a password manager.

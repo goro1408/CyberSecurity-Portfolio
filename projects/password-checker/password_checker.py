@@ -6,13 +6,15 @@ to make it stronger. Everything runs locally. Nothing is stored or sent.
 
 It looks at four things:
   1. Length and character variety (the policy checks).
-  2. Entropy in bits, based on the character set used and the length.
-  3. An estimated offline crack time at a fast guess rate.
-  4. Obvious weaknesses: common passwords, repeats, and simple sequences.
+  2. Guessable parts: common words (also with swaps like "@" for "a"), years,
+     keyboard runs, sequences, and repeats.
+  3. Strength in bits. A guessable part counts for only a few bits, because an
+     attacker tries those first. The other characters count as random.
+  4. An estimated offline crack time at a fast guess rate.
 
 Usage:
     python3 password_checker.py
-    python3 password_checker.py --password "CorrectHorse9!"
+    python3 password_checker.py --password "Password2024!"
     python3 password_checker.py --file passwords.txt
 """
 
@@ -23,14 +25,37 @@ import sys
 
 SYMBOLS = r"[!@#$%^&*()_+\-=\[\]{};:'\",.<>/?\\|`~ ]"
 
-# A tiny sample of passwords that appear at the top of every leak list.
-# This is a teaching sample, not a full blocklist. Use --file with a real
-# list like rockyou.txt for serious checks.
-COMMON_PASSWORDS = {
-    "123456", "123456789", "password", "qwerty", "abc123", "111111",
-    "12345678", "iloveyou", "admin", "welcome", "monkey", "dragon",
-    "letmein", "football", "password1", "qwerty123", "000000", "sunshine",
+# Words people often build passwords from. This is a short teaching list, not a
+# full blocklist. A word that is missing here is scored as if it were random.
+COMMON_WORDS = {
+    "password", "passwort", "contrasena", "admin", "administrator", "root",
+    "login", "guest", "user", "test", "temp", "changeme", "default", "secret",
+    "welcome", "hello", "letmein", "iloveyou", "love", "trustno", "access",
+    "master", "monkey", "dragon", "tiger", "eagle", "shadow", "sunshine",
+    "princess", "superman", "batman", "pokemon", "starwars", "football",
+    "baseball", "soccer", "hockey", "basketball", "freedom", "whatever",
+    "computer", "internet", "company", "office", "summer", "winter", "spring",
+    "autumn", "fall", "january", "february", "march", "april", "june", "july",
+    "august", "september", "october", "november", "december", "monday",
+    "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "michael", "jennifer", "jordan", "daniel", "ashley", "charlie", "thomas",
+    "orlando", "florida",
 }
+
+# Letter swaps attackers already know. Each one is a single character, so
+# positions in the password stay the same after the swap.
+LEET = str.maketrans({"@": "a", "4": "a", "3": "e", "1": "i", "!": "i",
+                      "0": "o", "$": "s", "5": "s", "7": "t"})
+
+KEYBOARD_ROWS = ("qwertyuiop", "asdfghjkl", "zxcvbnm", "1234567890")
+
+# What each guessable part is worth, in bits. About 1,000 common words is 10
+# bits, and about 100 likely years is 7 bits.
+WORD_BITS = 10
+YEAR_BITS = 7
+RUN_BITS = 5
+
+LENGTH_CHECK = "at least 12 characters"
 
 # Rough offline guess rate for a fast GPU rig against a weak, fast hash.
 # This is a deliberately pessimistic number so the estimate errs toward caution.
@@ -52,16 +77,78 @@ def character_pool(password):
 
 
 def entropy_bits(password):
-    """Return a rough entropy estimate in bits: length * log2(pool size)."""
+    """Return the bits if every character were random: length * log2(pool size)."""
     pool = character_pool(password)
     if pool == 0 or not password:
         return 0.0
     return len(password) * math.log2(pool)
 
 
+def find_patterns(password):
+    """Return the guessable parts as a list of (start, end, kind, bits).
+
+    Parts never overlap. Words are matched first, longest first.
+    """
+    lowered = password.lower()
+    unswapped = lowered.translate(LEET)
+    used = [False] * len(password)
+    parts = []
+
+    def claim(start, end, kind, bits):
+        if not any(used[start:end]):
+            used[start:end] = [True] * (end - start)
+            parts.append((start, end, kind, bits))
+
+    for word in sorted(COMMON_WORDS, key=lambda w: (-len(w), w)):
+        for text in (lowered, unswapped):
+            start = text.find(word)
+            while start != -1:
+                claim(start, start + len(word), "word", WORD_BITS)
+                start = text.find(word, start + 1)
+
+    for match in re.finditer(r"(?:19|20)\d\d", lowered):
+        claim(match.start(), match.end(), "year", YEAR_BITS)
+    for match in re.finditer(r"(.)\1{2,}", lowered):
+        claim(match.start(), match.end(), "repeat", RUN_BITS)
+
+    start = 0
+    while start < len(lowered):
+        end = start + 1
+        while end < len(lowered) and is_run(lowered[start:end + 1]):
+            end += 1
+        if end - start >= 3:
+            claim(start, end, "sequence", RUN_BITS)
+        start = end if end - start >= 3 else start + 1
+    return sorted(parts)
+
+
+def is_run(text):
+    """Return True for alphabet, number, or keyboard runs in either direction."""
+    steps = {ord(b) - ord(a) for a, b in zip(text, text[1:])}
+    if steps in ({1}, {-1}) and text.isalnum():
+        return True
+    return any(text in row or text[::-1] in row for row in KEYBOARD_ROWS)
+
+
+def strength_bits(password):
+    """Estimate strength in bits after counting guessable parts as cheap.
+
+    It never returns more than entropy_bits, which assumes every character is
+    random.
+    """
+    pool = character_pool(password)
+    if pool == 0:
+        return 0.0
+    parts = find_patterns(password)
+    covered = sum(end - start for start, end, _, _ in parts)
+    bits = sum(part[3] for part in parts)
+    bits += (len(password) - covered) * math.log2(pool)
+    return min(bits, entropy_bits(password))
+
+
 def estimate_crack_time(password):
     """Return a human-readable offline crack-time estimate."""
-    bits = entropy_bits(password)
+    bits = strength_bits(password)
     # Average case is half the keyspace.
     guesses = (2 ** bits) / 2
     seconds = guesses / GUESSES_PER_SECOND
@@ -86,17 +173,15 @@ def humanize_seconds(seconds):
 
 
 def find_weaknesses(password):
-    """Return a list of obvious structural weaknesses."""
-    issues = []
-    lowered = password.lower()
-
-    if lowered in COMMON_PASSWORDS:
-        issues.append("This is a very common password. Never use it.")
-    if re.search(r"(.)\1{2,}", password):
-        issues.append("It repeats the same character three or more times.")
-    if has_sequence(lowered):
-        issues.append("It contains a simple sequence like 'abc' or '123'.")
-    return issues
+    """Return a list of the guessable parts, in plain words."""
+    messages = {
+        "word": "It contains a common word, or one with simple letter swaps.",
+        "year": "It contains a year.",
+        "repeat": "It repeats the same character three or more times.",
+        "sequence": "It contains a simple sequence like 'abc', '123', or 'qwe'.",
+    }
+    kinds = {part[2] for part in find_patterns(password)}
+    return [text for kind, text in messages.items() if kind in kinds]
 
 
 def has_sequence(text, length=3):
@@ -114,24 +199,30 @@ def has_sequence(text, length=3):
 def analyze_password(password):
     """Score a password and return a full result dict."""
     checks = {
-        "at least 12 characters": len(password) >= 12,
+        LENGTH_CHECK: len(password) >= 12,
         "a lowercase letter": re.search(r"[a-z]", password) is not None,
         "an uppercase letter": re.search(r"[A-Z]", password) is not None,
         "a number": re.search(r"\d", password) is not None,
         "a symbol": re.search(SYMBOLS, password) is not None,
     }
     score = sum(checks.values())
-    bits = entropy_bits(password)
+    bits = strength_bits(password)
     weaknesses = find_weaknesses(password)
 
-    if weaknesses or bits < 40:
+    if bits < 40:
         rating = "Weak"
-    elif bits < 70:
+    elif bits < 70 or len(password) < 12:
         rating = "Moderate"
     else:
         rating = "Strong"
 
-    feedback = [f"Add {name}." for name, ok in checks.items() if not ok]
+    feedback = [
+        "Make it at least 12 characters long." if name == LENGTH_CHECK
+        else f"Add {name}."
+        for name, ok in checks.items() if not ok
+    ]
+    if weaknesses:
+        feedback.append("Replace the guessable parts with random words or characters.")
 
     return {
         "password_length": len(password),
@@ -148,7 +239,7 @@ def print_report(password, result):
     print(f"\nPassword length: {result['password_length']}")
     print(f"Strength: {result['rating']} "
           f"(policy {result['policy_score']}/5, "
-          f"{result['entropy_bits']} bits of entropy)")
+          f"about {result['entropy_bits']} bits)")
     print(f"Estimated offline crack time: {result['estimated_crack_time']}")
 
     if result["weaknesses"]:

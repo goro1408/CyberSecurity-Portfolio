@@ -1,11 +1,8 @@
 # Security Reports
 
-Research and analysis I have written in the format a SOC analyst uses on the job.
-These show the fundamentals that matter for the role: reading primary sources,
-investigating, and writing a clear report that someone can act on.
-
-Each report cites its sources. Facts come from primary references such as NVD,
-CISA, and vendor advisories, not from memory.
+Practice reports in the format a SOC analyst uses. The phishing email and the SSH
+log are made-up samples. The two vulnerability reports cover real CVEs and cite
+NVD, CISA, and vendor advisories.
 
 ## Reports
 

@@ -18,9 +18,15 @@ Usage:
 
 import argparse
 import json
+import os
 import socket
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
+
+
+DEFAULT_WORDLIST = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "subdomains.txt"
+)
 
 
 def resolve(name):
@@ -63,8 +69,8 @@ def parse_args():
     )
     parser.add_argument("domain", help="Target domain, e.g. example.com")
     parser.add_argument(
-        "-w", "--wordlist", default="subdomains.txt",
-        help="Wordlist of subdomain names (default: subdomains.txt)",
+        "-w", "--wordlist", default=DEFAULT_WORDLIST,
+        help="Wordlist of subdomain names (default: subdomains.txt beside this script)",
     )
     parser.add_argument(
         "-T", "--threads", type=int, default=40,

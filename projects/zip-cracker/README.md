@@ -40,12 +40,18 @@ python3 zip_cracker.py secret.zip --brute --max-length 4
 
 ## Sample output
 
+A run on the practice ZIP in this repo:
+
 ```
-Trying passwords from rockyou.txt on 8 thread(s)...
-Tried 8000/14344392 (41000/s, ETA 349s)
-Password found: dragon123
-Tried 8714 candidate(s) in 0.4s.
+$ python3 zip_cracker.py ../../tests/data/locked.zip -w ../hash-identifier/words.txt
+Trying passwords from ../hash-identifier/words.txt on 4 thread(s)...
+
+Password found: dragon
+Tried 4 candidate(s) in 0.0s.
 ```
+
+The count can change by a few between runs, because the threads work at the same
+time and stop when one of them finds the password.
 
 ## Why it matters
 

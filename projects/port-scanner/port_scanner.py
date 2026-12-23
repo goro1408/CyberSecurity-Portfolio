@@ -11,8 +11,8 @@ It is also easy for the target to log, so use it only where you are allowed to.
 Authorized use only. Scan only hosts you own or are allowed to test.
 
 Usage:
-    python3 port_scanner.py 192.168.1.10
-    python3 port_scanner.py scanme.nmap.org --ports 1-1024 --timeout 0.5
+    python3 port_scanner.py 127.0.0.1
+    python3 port_scanner.py 192.168.1.10 --ports 1-1024 --timeout 0.5
     python3 port_scanner.py 10.0.0.5 --ports 22,80,443,8080 --banner
     python3 port_scanner.py 10.0.0.5 --top --json out.json
 """
@@ -90,6 +90,7 @@ def parse_ports(spec):
     """Turn a port spec into a sorted list of unique ints.
 
     Accepts ranges and lists mixed together, for example "22,80,8000-8010".
+    Raises ValueError for text that is not a port or a range.
     """
     ports = set()
     for chunk in spec.split(","):
@@ -98,7 +99,7 @@ def parse_ports(spec):
             continue
         if "-" in chunk:
             start, end = chunk.split("-", 1)
-            ports.update(range(int(start), int(end) + 1))
+            ports.update(range(max(1, int(start)), min(65535, int(end)) + 1))
         else:
             ports.add(int(chunk))
     return sorted(p for p in ports if 0 < p < 65536)
@@ -139,7 +140,10 @@ def main():
     except socket.gaierror:
         sys.exit(f"Could not resolve host: {args.target}")
 
-    ports = TOP_PORTS if args.top else parse_ports(args.ports)
+    try:
+        ports = TOP_PORTS if args.top else parse_ports(args.ports)
+    except ValueError:
+        sys.exit(f'Bad port list: {args.ports!r}. Try "1-1024" or "22,80,8000-8010".')
     if not ports:
         sys.exit("No valid ports to scan.")
 
