@@ -65,8 +65,8 @@ Brute-force suspects (>= 5 failed attempts):
 | IP | 198.51.100.7 | Secondary. 3 failed logins: `test` and `oracle` (invalid users) and `ubuntu`. |
 | Username | root, admin | Common high-value targets of the attempt. |
 
-Note: these IPs are RFC 5737 documentation ranges, used here because this is a
-lab log. In a real case I would check them against threat-intel sources.
+Note: these IPs are RFC 5737 documentation ranges, used here because the
+log is made up. In a real case I would check them against threat-intel sources.
 
 ## 5. MITRE ATT&CK mapping
 
