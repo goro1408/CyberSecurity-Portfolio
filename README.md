@@ -79,9 +79,8 @@ Use these tools only in labs, CTFs or environments you own or have written permi
 
 ## Contact
 
-- [LinkedIn](https://www.linkedin.com/in/orlando-del-valle-sanchez-499434314/)
-- [Twitter / X](https://x.com/G0R026)
-- [Email](mailto:goro.1408@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/ods1408)
+- [Email](mailto:orlando_sanchez1224@hotmail.com)
 
 ## License
 
