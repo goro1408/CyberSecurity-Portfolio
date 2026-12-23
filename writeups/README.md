@@ -1,10 +1,7 @@
 # Writeups
 
-Short reports from labs and CTFs I have solved. Each one shows how I think:
-recon, the weakness, how I used it, and how I would fix it.
-
-For offensive and red team work, these matter more than code. They prove I can
-find a way in, get proof, and explain the risk to a defender.
+Nothing is published here yet. This folder is for short reports from labs and
+CTFs I finish: recon, the weakness, how I used it, and how I would fix it.
 
 ## How to use this folder
 
@@ -19,7 +16,7 @@ find a way in, get proof, and explain the risk to a defender.
 
 | Writeup | Platform | Difficulty | Skills |
 |---|---|---|---|
-| _Add your first one here_ | | | |
+| None yet | | | |
 
 ## Rules I follow
 

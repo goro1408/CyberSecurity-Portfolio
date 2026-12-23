@@ -7,14 +7,14 @@ A fast, multi-threaded TCP port scanner with banner grabbing.
 The scanner opens a TCP connection to each port you ask for. If the handshake
 completes, the port is open. A thread pool runs up to 200 checks at once, so a
 full 1-1024 sweep takes seconds. For each open port it can also read a short
-service banner, which often reveals the software and version behind the port.
+service banner, which can show the software behind the port.
 
 This is a TCP connect scan. It is accurate and simple, but it finishes the full
 handshake, so the target can log it.
 
 ## What it shows
 
-- TCP connect scanning with raw sockets.
+- TCP connect scanning with standard sockets.
 - Concurrency with a thread pool for speed.
 - Banner grabbing to fingerprint services.
 - Flexible port input, timing, and JSON export.
@@ -34,32 +34,34 @@ No external dependencies. Python 3.8 or newer.
 ## Usage
 
 ```sh
-python3 port_scanner.py 192.168.1.10
-python3 port_scanner.py scanme.nmap.org --ports 1-1024 --timeout 0.5
+python3 port_scanner.py 127.0.0.1
+python3 port_scanner.py 192.168.1.10 --ports 1-1024 --timeout 0.5
 python3 port_scanner.py 10.0.0.5 --ports 22,80,443,8080 --banner
 python3 port_scanner.py 10.0.0.5 --top --json out.json
 ```
 
 ## Sample output
 
+A run against my own machine, with a test web server on port 8000:
+
 ```
-Scanning scanme.nmap.org (45.33.32.156) across 1024 port(s)...
+$ python3 port_scanner.py 127.0.0.1 --ports 7990-8010 --banner
+Scanning 127.0.0.1 (127.0.0.1) across 21 port(s)...
 
 PORT    STATE  SERVICE        BANNER
-----------------------------------------------
-22      open   ssh            SSH-2.0-OpenSSH_6.6.1p1 Ubuntu-2ubuntu2.13
-80      open   http           HTTP/1.1 200 OK
+------------------------------------
+8000    open   unknown        HTTP/1.0 200 OK
 
-2 open port(s).
-Scan finished in 3.14s.
+1 open port(s).
+Scan finished in 0.01s.
 ```
 
 ## How banner grabbing works
 
 Some services announce themselves the moment you connect, like SSH. Others, like
 HTTP, say nothing until you speak first. The scanner sends a tiny `HEAD` request,
-then reads the first line of the reply. That first line is usually enough to
-identify the service and often its version.
+then reads the first line of the reply. SSH servers often
+give their version there. For HTTP, the first line only confirms a web server.
 
 ## Notes and limits
 

@@ -42,22 +42,27 @@ python3 log_analyzer.py /var/log/auth.log --json report.json
 
 ## Sample output
 
+From `sample_auth.log`, a made-up practice log:
+
 ```
 === SSH Auth Log Summary ===
 
 Successful logins: 3
-Failed logins:     9
+Failed logins:     10
 
 Top source IPs by failed logins:
-  203.0.113.9       6
+  203.0.113.9       7
   198.51.100.7      3
 
 Top targeted usernames:
-  root              5
+  root              6
   admin             1
+  test              1
+  oracle            1
+  ubuntu            1
 
 Brute-force suspects (>= 5 failed attempts):
-  203.0.113.9       6 failed
+  203.0.113.9       7 failed
 ```
 
 ## Where to get real logs
@@ -73,6 +78,6 @@ breach is a core defensive skill.
 
 ## Analyst findings
 
-See [INCIDENT-REPORT.md](INCIDENT-REPORT.md) for a full Tier 1 SOC analyst
+See [INCIDENT-REPORT.md](INCIDENT-REPORT.md) for a practice Tier 1 SOC analyst
 report based on this tool's output: timeline, IOCs, MITRE ATT&CK mapping, and
 recommended actions. It shows how I triage an alert, not just run a script.

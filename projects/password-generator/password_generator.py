@@ -7,8 +7,8 @@ plain `random` module is not, so this tool never uses it.
 
 Two modes:
   - Password: a random mix of letters, digits, and symbols.
-  - Passphrase: several random words joined by a separator, like
-    "river-tiger-stone-42". Easier to remember, still strong when long enough.
+  - Passphrase: random words from the EFF large word list, joined by a
+    separator and ending in a number. Easier to remember than a password.
 
 This pairs with the Password Strength Checker in this portfolio.
 
@@ -16,23 +16,33 @@ Usage:
     python3 password_generator.py
     python3 password_generator.py --length 20 --count 5
     python3 password_generator.py --no-symbols --no-ambiguous
-    python3 password_generator.py --passphrase --words 5
+    python3 password_generator.py --passphrase --words 7
 """
 
 import argparse
+import math
+import os
 import secrets
 import string
+import sys
 
 # Characters that are easy to confuse: O/0, l/1/I, etc.
 AMBIGUOUS = set("O0oIl1|`'\"{}[]()/\\")
 
-# A small built-in word list for passphrases. Short, common, easy to type.
-WORDLIST = [
-    "river", "tiger", "stone", "cloud", "amber", "maple", "orbit", "frost",
-    "ember", "delta", "ivory", "lunar", "copper", "willow", "harbor", "cobalt",
-    "sierra", "pepper", "violet", "cosmic", "falcon", "garnet", "nimbus",
-    "quartz", "cedar", "onyx", "zephyr", "cactus", "meadow", "pixel",
-]
+# The EFF large word list: 7,776 words, one per line. See README.md for credit.
+WORDLIST_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "eff_large_wordlist.txt"
+)
+
+
+def load_wordlist(path=WORDLIST_PATH):
+    """Read the word list and drop blank lines and duplicates."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            words = [line.strip() for line in handle if line.strip()]
+    except OSError as error:
+        sys.exit(f"Could not read word list: {error}")
+    return list(dict.fromkeys(words))
 
 
 def build_charset(use_symbols=True, avoid_ambiguous=False):
@@ -62,13 +72,19 @@ def generate_password(length=16, use_symbols=True, avoid_ambiguous=False):
             return password
 
 
-def generate_passphrase(words=4, separator="-", add_number=True):
+def generate_passphrase(words=6, separator="-", add_number=True, wordlist=None):
     """Generate a passphrase from random words, optionally ending in a number."""
-    chosen = [secrets.choice(WORDLIST) for _ in range(words)]
+    wordlist = wordlist or load_wordlist()
+    chosen = [secrets.choice(wordlist) for _ in range(words)]
     phrase = separator.join(chosen)
     if add_number:
         phrase += separator + str(secrets.randbelow(100))
     return phrase
+
+
+def passphrase_bits(words, list_size, add_number=True):
+    """Return the strength in bits when the attacker knows the list and format."""
+    return words * math.log2(list_size) + (math.log2(100) if add_number else 0)
 
 
 def parse_args():
@@ -95,17 +111,25 @@ def parse_args():
         help="Generate a word-based passphrase instead",
     )
     parser.add_argument(
-        "--words", type=int, default=4,
-        help="Words in a passphrase (default: 4)",
+        "--words", type=int, default=6,
+        help="Words in a passphrase (default: 6)",
     )
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
+    if args.passphrase:
+        if args.words < 1:
+            sys.exit("Use at least 1 word.")
+        wordlist = load_wordlist()
+        # stderr keeps the note out of piped output.
+        print(f"About {passphrase_bits(args.words, len(wordlist)):.0f} bits: "
+              f"{args.words} words from a list of {len(wordlist)}, plus a number.",
+              file=sys.stderr)
     for _ in range(max(1, args.count)):
         if args.passphrase:
-            print(generate_passphrase(words=args.words))
+            print(generate_passphrase(words=args.words, wordlist=wordlist))
         else:
             print(generate_password(
                 length=args.length,

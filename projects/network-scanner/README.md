@@ -45,7 +45,9 @@ python3 scanner.py 192.168.1.0/24 --mode ping
 python3 scanner.py 192.168.1.0/24 --mode ping --resolve --csv hosts.csv
 ```
 
-## Sample output
+## Output format
+
+This shows the format. The hosts are examples, not a real network.
 
 ```
 Scanning 192.168.1.0/24 in ping mode...

@@ -1,9 +1,9 @@
 # Incident Findings Report: SSH Brute-Force Attempt
 
-This is a sample analyst report, the kind a Tier 1 SOC analyst writes after
-triaging an alert. It is based on the real output of `log_analyzer.py` run
-against `sample_auth.log` in this project. It shows how I read a log, confirm
-what happened, and decide what to do.
+This is a practice report, the kind a Tier 1 SOC analyst writes after triaging
+an alert. The log is made up, so this is not a real incident. The numbers come
+from running `log_analyzer.py` on `sample_auth.log` in this project. The report
+shows how I read a log, confirm what happened, and decide what to do.
 
 - Report ID: IR-2026-0001
 - Analyst: Orlando Del Valle Sanchez
@@ -20,7 +20,7 @@ was accepted. All successful logins came from internal, expected hosts.
 
 - Verdict: True positive, attempted brute force.
 - Outcome: Unsuccessful. No evidence of compromise.
-- Priority: Medium. Confirmed malicious, but contained.
+- Priority: Medium. The attack is confirmed, but it did not succeed.
 
 ## 2. What the data shows
 
@@ -37,6 +37,9 @@ Top source IPs by failed logins:
 Top targeted usernames:
   root              6
   admin             1
+  test              1
+  oracle            1
+  ubuntu            1
 
 Brute-force suspects (>= 5 failed attempts):
   203.0.113.9       7 failed
@@ -112,4 +115,4 @@ As a Tier 1 analyst, I would escalate to Tier 2 if any of these were true:
 - The same IPs showed activity on multiple internal hosts.
 - Threat intel tied the IPs to a known active campaign.
 
-None of those are present here, so this stays a contained Medium event.
+None of those are present here, so this stays a Medium event.

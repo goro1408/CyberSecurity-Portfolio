@@ -2,13 +2,15 @@
 
 **Orlando Del Valle Sanchez** · Orlando, Florida · English and Spanish
 
-My background is in cybersecurity product support. At ThreatLocker, I helped customers troubleshoot endpoint agents, investigate policy decisions and escalate issues to engineering. In these Python projects and lab investigations, I follow the same process. I start with a question, check the evidence and explain what to do next.
+My background is in cybersecurity product support. At ThreatLocker, I helped customers troubleshoot endpoint agents, investigate policy decisions and escalate issues to engineering. In these Python projects and practice investigations, I follow the same process. I start with a question, check the evidence and explain what to do next.
+
+I studied at Holberton School from June 2024 to February 2025.
 
 ## Featured investigations
 
 ### Did any of the suspicious SSH logins succeed?
 
-I built a [Python log analyzer](projects/log-analyzer) to group failed SSH logins by source IP and username. In the sample log, one address accounted for seven of ten failures in under three minutes. I checked the successful logins and found none from that address. The log supports a finding of attempted brute force, with no evidence of a successful login from that source.
+I built a [Python log analyzer](projects/log-analyzer) to group failed SSH logins by source IP and username. The sample log is made up for practice. In it, one address accounted for seven of ten failures in under three minutes. I checked the successful logins and found none from that address. The log supports a finding of attempted brute force, with no evidence of a successful login from that source.
 
 [Read the incident report](projects/log-analyzer/INCIDENT-REPORT.md) · [Inspect the sample log](projects/log-analyzer/sample_auth.log) · [Review the Python code](projects/log-analyzer/log_analyzer.py)
 
@@ -40,8 +42,8 @@ I use NVD and CISA sources to explain vulnerabilities and their impact in short 
 | Project | What it does | Key tech |
 |---|---|---|
 | [SSH Log Analyzer](projects/log-analyzer) | Reads an auth log and flags brute-force attacks. | regex, collections |
-| [Password Strength Checker](projects/password-checker) | Rates a password, entropy, and crack time. | regex, math |
-| [Password Generator](projects/password-generator) | Creates strong passwords and passphrases. | secrets |
+| [Password Strength Checker](projects/password-checker) | Spots common words, years, and keyboard runs, then rates the password. | regex, math |
+| [Password Generator](projects/password-generator) | Creates random passwords and passphrases from the EFF word list. | secrets |
 
 ### Reconnaissance
 
@@ -60,10 +62,10 @@ I use NVD and CISA sources to explain vulnerabilities and their impact in short 
 
 ## Tests
 
-The core logic is covered by unit tests, and CI runs them on every push.
+Every tool has unit tests that use local data only. GitHub Actions runs all the checks on every push.
 
 ```sh
-python3 tests/test_tools.py
+bash scripts/check.sh
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the quality standards this repo
@@ -71,7 +73,7 @@ follows, and [ROADMAP.md](ROADMAP.md) for the open improvements.
 
 ## Lab writeups
 
-The [writeups folder](writeups) includes a [template](writeups/TEMPLATE.md) for documenting findings and recommended fixes.
+No lab writeups are published yet. The [writeups folder](writeups) has the [template](writeups/TEMPLATE.md) I will use.
 
 ## Authorized use only
 
@@ -79,7 +81,7 @@ Use these tools only in labs, CTFs or environments you own or have written permi
 
 ## Contact
 
-- [LinkedIn](https://www.linkedin.com/in/ods1408)
+- [LinkedIn](https://www.linkedin.com/in/ods1408/)
 - [Email](mailto:orlando_sanchez1224@hotmail.com)
 
 ## License

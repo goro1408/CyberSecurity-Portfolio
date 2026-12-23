@@ -139,6 +139,10 @@ def parse_args():
 
 def main():
     args = parse_args()
+    try:
+        ipaddress.ip_network(args.target, strict=False)
+    except ValueError:
+        sys.exit(f"Not a valid IP range: {args.target}. Try 192.168.1.0/24.")
 
     print(f"Scanning {args.target} in {args.mode} mode...\n")
     if args.mode == "arp":

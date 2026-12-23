@@ -12,11 +12,12 @@ Two modes:
 
 - Password: a random mix of letters, digits, and symbols. Every one is
   guaranteed to have upper, lower, and a digit.
-- Passphrase: several random words joined by a separator, like
-  `river-tiger-stone-42`. Easier to remember, still strong when long enough.
+- Passphrase: six random words from the EFF large word list, joined by a
+  separator and ending in a number. It prints the strength in bits too.
 
-This pairs with the Password Strength Checker in this portfolio. Generate one
-here, then test it there.
+This pairs with the Password Strength Checker in this portfolio. The
+checker scores random characters well, but it rates passphrases too high because
+it does not know this word list. For passphrases, use the number printed here.
 
 ## What it shows
 
@@ -41,20 +42,23 @@ No external dependencies. Python 3.8 or newer.
 python3 password_generator.py
 python3 password_generator.py --length 20 --count 5
 python3 password_generator.py --no-symbols --no-ambiguous
-python3 password_generator.py --passphrase --words 5
+python3 password_generator.py --passphrase --words 7
 ```
 
 ## Sample output
 
 ```
 $ python3 password_generator.py --count 3
-k8Rp!mX2vQ@7nLzF
-T4w#eBn9sKd-Rh2A
-P6y$Jc3mZ!qV8rtN
+a&2tFVRHy4%**HHY
+^Cvx?XIK45#jWGPD
+jNKxyh5H?C0T9Ygb
 
-$ python3 password_generator.py --passphrase --words 4
-cobalt-willow-ember-73
+$ python3 password_generator.py --passphrase
+About 84 bits: 6 words from a list of 7776, plus a number.
+hunchback-reborn-trembling-playset-heat-relation-71
 ```
+
+Do not use these exact examples as real passwords.
 
 ## Why secrets, not random
 
@@ -65,6 +69,14 @@ right choice for passwords, tokens, and keys.
 
 ## Note on passphrases
 
-The built-in word list is small, which keeps passphrases easy to type but lowers
-their strength. For real use, more words or a larger list, such as the EFF word
-list, gives much stronger passphrases.
+Strength comes from the size of the list and the number of words. Each word from
+a list of 7,776 adds about 12.9 bits. Four words from a list of 30 give under 20
+bits, which is why this tool uses a long list and six words by default.
+
+## Credit
+
+`eff_large_wordlist.txt` is the
+[EFF large word list](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases)
+by the Electronic Frontier Foundation, licensed under
+[CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/). The dice numbers
+are removed.

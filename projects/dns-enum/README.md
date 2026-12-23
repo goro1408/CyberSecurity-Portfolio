@@ -37,13 +37,15 @@ python3 dns_enum.py example.com --wordlist subdomains.txt --threads 50
 python3 dns_enum.py example.com --json found.json
 ```
 
-## Sample output
+## Output format
+
+This shows the format. The addresses are examples, not a real scan.
 
 ```
 Enumerating subdomains of example.com (20 names, 40 threads)...
 
-[+] www.example.com                        93.184.216.34
-[+] mail.example.com                       93.184.216.34
+[+] www.example.com                        192.0.2.10
+[+] mail.example.com                       192.0.2.10
 
 Done. 2 subdomain(s) found.
 ```
