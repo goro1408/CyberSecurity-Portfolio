@@ -2,10 +2,18 @@
 
 Open work for this portfolio, most useful first.
 
-Last reviewed: 2026-12-23
+Last reviewed: 2026-12-27
 
 ## Next
 
+- [ ] Log analyzer: count logins from IPv6 addresses and "message repeated"
+      lines. Today it misses them without a warning.
+- [ ] Log4Shell report: add a second detection pattern. The current regex misses
+      the obfuscated payloads that the report says to hunt for.
+- [ ] Citrix Bleed report: change the report ID, which looks like a real CVE
+      number, and link the CISA advisory (AA23-325A) for the indicators.
+- [ ] ZIP recovery: test an encrypted file. If the first entry is a folder or is
+      not encrypted, the tool reports a wrong password as found.
 - [ ] Finish the encoded PowerShell detection lab (Sysmon and Splunk) and publish
       the writeup.
 - [ ] Add a network traffic (PCAP) investigation from a public capture.
